@@ -165,13 +165,13 @@ export default function Vehicles() {
 
       {/* Page hero — static, no whileInView to avoid navbar overlap */}
       <div
-        className="px-4 sm:px-6 lg:px-8 py-10 md:py-14"
+        className=" py-10 md:py-14"
         style={{
           background: 'linear-gradient(180deg, #111111 0%, #0F0F0F 100%)',
           borderBottom: '1px solid #1E1E1E',
         }}
       >
-        <div className="max-w-[1450px] mx-auto">
+        <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
           <span
             className="inline-block text-xs font-semibold uppercase tracking-widest mb-3 px-3 py-1 rounded-full"
             style={{ color: '#FF6B00', background: 'rgba(255,107,0,0.1)', border: '1px solid rgba(255,107,0,0.2)' }}

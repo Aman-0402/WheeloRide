@@ -80,8 +80,8 @@ export default function Faq() {
         <meta name="description" content="Frequently asked questions about Wheelo vehicle rental in Vadodara. Find answers about booking, pricing, availability and more." />
       </Helmet>
 
-      <div className="py-12 md:py-16 px-4 sm:px-6 lg:px-8" style={{ background: '#111111', borderBottom: '1px solid #2A2A2A' }}>
-        <div className="max-w-[1450px] mx-auto">
+      <div className="py-12 md:py-16" style={{ background: '#111111', borderBottom: '1px solid #2A2A2A' }}>
+        <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             tag="FAQ"
             title="Frequently Asked Questions"

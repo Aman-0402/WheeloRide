@@ -56,8 +56,8 @@ export default function Contact() {
         <meta name="description" content="Get in touch with Wheelo for premium vehicle rental in Vadodara. Call, WhatsApp, or send an inquiry." />
       </Helmet>
 
-      <div className="py-12 md:py-16 px-4 sm:px-6 lg:px-8" style={{ background: '#111111', borderBottom: '1px solid #2A2A2A' }}>
-        <div className="max-w-[1450px] mx-auto">
+      <div className="py-12 md:py-16" style={{ background: '#111111', borderBottom: '1px solid #2A2A2A' }}>
+        <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             tag="Get in Touch"
             title="Contact Wheelo"

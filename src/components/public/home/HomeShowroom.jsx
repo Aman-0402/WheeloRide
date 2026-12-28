@@ -138,8 +138,8 @@ export default function HomeShowroom() {
   }, [can3D])
   if (!can3D) return null
   return (
-    <section ref={ref} className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-[1450px] mx-auto">
+    <section ref={ref} className="py-20">
+      <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading tag="3D showroom" title="Walk round the fleet" subtitle="Pick a vehicle, turn it with your mouse and try a paint colour before you book." />
         {near ? <Stage /> : <div className="mt-12 aspect-[16/7]" />}
       </div>

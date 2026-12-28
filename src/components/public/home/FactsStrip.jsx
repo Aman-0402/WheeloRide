@@ -64,8 +64,8 @@ export default function FactsStrip() {
     { n: seats, label: 'seats in our biggest coach' },
   ]
   return (
-    <section className="px-4 sm:px-6 lg:px-8 pt-16 md:pt-24">
-      <dl className="max-w-[1450px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden" style={{ background: '#2A2A2A' }}>
+    <section className="pt-16 md:pt-24">
+      <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8"><dl className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden" style={{ background: '#2A2A2A' }}>
         {facts.map((f) => (
           <div key={f.label} className="px-5 py-6 sm:py-8 flex flex-col-reverse justify-end" style={{ background: '#111' }}>
             <dt className="order-2 text-sm sm:text-base mt-1" style={{ color: '#B0B0B0' }}>{f.label}</dt>
@@ -74,7 +74,7 @@ export default function FactsStrip() {
             </dd>
           </div>
         ))}
-      </dl>
+      </dl></div>
     </section>
   )
 }

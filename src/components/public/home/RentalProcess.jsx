@@ -26,8 +26,8 @@ const STEPS = [
 
 export default function RentalProcess() {
   return (
-    <section className="py-16 md:py-20 px-4 sm:px-6 lg:px-8" style={{ background: '#111111' }}>
-      <div className="max-w-[1450px] mx-auto">
+    <section className="py-16 md:py-20" style={{ background: '#111111' }}>
+      <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-14">
           <SectionHeading
             tag="How It Works"

@@ -54,13 +54,13 @@ export default function HeroSection() {
   const slide = slides[current]
 
   return (
-    <section className="relative h-[100svh] min-h-[640px] overflow-hidden">
+    <section className="relative h-[100svh] min-h-[780px] overflow-hidden">
       <div className="hero-road" aria-hidden="true"><i /></div>
       {/* Background image */}
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
-          className="absolute inset-0"
+          className="absolute inset-0 md:bottom-24 [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
@@ -83,7 +83,7 @@ export default function HeroSection() {
       </AnimatePresence>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col justify-center h-full max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 flex flex-col justify-center h-full pt-24 pb-28 sm:pb-32 max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={current}
@@ -106,7 +106,7 @@ export default function HeroSection() {
             </motion.span>
 
             <h1
-              className="text-5xl sm:text-6xl lg:text-8xl font-bold text-white leading-[1.02] tracking-tight mb-5"
+              className="text-5xl sm:text-6xl lg:text-[clamp(4rem,min(7vw,13svh),6.5rem)] font-bold text-white leading-[1.02] tracking-tight mb-5"
               style={{ fontFamily: 'Sora, sans-serif' }}
             >
               {slide.title.split('\n').map((line, i) => (
@@ -144,7 +144,7 @@ export default function HeroSection() {
 
         {/* Slide controls */}
         {slides.length > 1 && (
-          <div className="absolute bottom-32 sm:bottom-36 left-4 sm:left-6 lg:left-8 flex items-center gap-3 z-20">
+          <div className="mt-8 flex items-center gap-3 z-20">
             <button
               onClick={prev}
               className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-white/20"

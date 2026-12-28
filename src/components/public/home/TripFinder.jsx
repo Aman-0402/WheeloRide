@@ -63,8 +63,8 @@ export default function TripFinder() {
     settings?.whatsapp_number ? `${buildWhatsAppUrl(settings.whatsapp_number)}?text=${encodeURIComponent(message(p))}` : null
 
   return (
-    <section className="relative z-20 px-4 sm:px-6 lg:px-8 -mt-24 sm:-mt-28">
-      <div className="max-w-[1450px] mx-auto rounded-3xl p-5 sm:p-8 lg:p-10" style={{ background: 'linear-gradient(160deg,#1d1d1d,#141414)', border: '1px solid #2A2A2A', boxShadow: '0 30px 80px rgba(0,0,0,.55)' }}>
+    <section className="relative z-20 -mt-24 sm:-mt-28">
+      <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8"><div className="rounded-3xl p-5 sm:p-8 lg:p-10" style={{ background: 'linear-gradient(160deg,#1d1d1d,#141414)', border: '1px solid #2A2A2A', boxShadow: '0 30px 80px rgba(0,0,0,.55)' }}>
         <div className="grid lg:grid-cols-[minmax(0,420px)_1fr] gap-8 lg:gap-12">
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold leading-tight mb-2" style={{ fontFamily: 'Sora, sans-serif' }}>
@@ -146,6 +146,7 @@ export default function TripFinder() {
           </div>
         </div>
       </div>
+    </div>
     </section>
   )
 }
