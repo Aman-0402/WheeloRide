@@ -103,17 +103,6 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="max-w-3xl"
           >
-            {/* Tag */}
-            <motion.span
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-4 px-3 py-1.5 rounded-full"
-              style={{ color: '#FF6B00', background: 'rgba(255,107,0,0.12)', border: '1px solid rgba(255,107,0,0.3)' }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-              Premium Vehicle Rental · Vadodara
-            </motion.span>
 
             <h1
               className="text-5xl sm:text-6xl lg:text-[clamp(4rem,min(7vw,13svh),6.5rem)] font-bold text-white leading-[1.02] tracking-tight mb-5"
