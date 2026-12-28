@@ -117,7 +117,7 @@ export default function HeroSection() {
               ))}
             </h1>
 
-            <p className="text-lg sm:text-xl mb-9 max-w-xl leading-relaxed" style={{ color: '#B0B0B0' }}>
+            <p className="text-lg sm:text-xl mb-9 max-w-xl lg:max-w-[28rem] 2xl:max-w-xl leading-relaxed" style={{ color: '#B0B0B0' }}>
               {slide.subtitle}
             </p>
 
