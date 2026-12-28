@@ -15,7 +15,10 @@
  */
 
 import { Helmet } from 'react-helmet-async'
+import RoadIntro from '@/components/public/layout/RoadIntro'
 import HeroSection from '@/components/public/home/HeroSection'
+import TripFinder from '@/components/public/home/TripFinder'
+import FactsStrip from '@/components/public/home/FactsStrip'
 import FeaturedVehicles from '@/components/public/home/FeaturedVehicles'
 import CategoriesSection from '@/components/public/home/CategoriesSection'
 import WhyChooseUs from '@/components/public/home/WhyChooseUs'
@@ -34,7 +37,10 @@ export default function Home() {
         <meta property="og:description" content="Premium vehicle rental in Vadodara." />
       </Helmet>
 
+      <RoadIntro />
       <HeroSection />
+      <TripFinder />
+      <FactsStrip />
       <FeaturedVehicles />
       <CategoriesSection />
       <WhyChooseUs />

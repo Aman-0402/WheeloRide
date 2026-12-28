@@ -54,7 +54,8 @@ export default function HeroSection() {
   const slide = slides[current]
 
   return (
-    <section className="relative h-[100svh] min-h-[600px] overflow-hidden">
+    <section className="relative h-[100svh] min-h-[640px] overflow-hidden">
+      <div className="hero-road" aria-hidden="true"><i /></div>
       {/* Background image */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -68,7 +69,7 @@ export default function HeroSection() {
           <img
             src={slide.image_url}
             alt=""
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover max-md:h-[190px] max-md:object-cover max-md:[mask-image:linear-gradient(to_bottom,black_75%,transparent)]"
             loading="eager"
           />
           {/* Gradient overlay */}
@@ -90,7 +91,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="max-w-2xl"
+            className="max-w-3xl"
           >
             {/* Tag */}
             <motion.span
@@ -105,7 +106,7 @@ export default function HeroSection() {
             </motion.span>
 
             <h1
-              className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-tight mb-4"
+              className="text-5xl sm:text-6xl lg:text-8xl font-bold text-white leading-[1.02] tracking-tight mb-5"
               style={{ fontFamily: 'Sora, sans-serif' }}
             >
               {slide.title.split('\n').map((line, i) => (
@@ -117,22 +118,22 @@ export default function HeroSection() {
               ))}
             </h1>
 
-            <p className="text-base sm:text-lg mb-8 max-w-lg leading-relaxed" style={{ color: '#B0B0B0' }}>
+            <p className="text-lg sm:text-xl mb-9 max-w-xl leading-relaxed" style={{ color: '#B0B0B0' }}>
               {slide.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 to={slide.cta_link || '/vehicles'}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-semibold text-white transition-all hover:opacity-90 active:scale-95"
-                style={{ background: '#FF6B00' }}
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-lg font-semibold text-white transition-all hover:opacity-90 active:scale-95"
+                style={{ background: '#FF6B00', boxShadow: '0 10px 30px rgba(255,107,0,.35)' }}
               >
                 {slide.cta_text || 'Explore Vehicles'}
                 <HiArrowRight size={18} />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-semibold transition-all hover:bg-white/10 active:scale-95"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-lg font-semibold transition-all hover:bg-white/10 active:scale-95"
                 style={{ color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.2)' }}
               >
                 Contact Us
@@ -143,7 +144,7 @@ export default function HeroSection() {
 
         {/* Slide controls */}
         {slides.length > 1 && (
-          <div className="absolute bottom-8 left-4 sm:left-8 lg:left-16 flex items-center gap-3 z-20">
+          <div className="absolute bottom-32 sm:bottom-36 left-4 sm:left-6 lg:left-8 flex items-center gap-3 z-20">
             <button
               onClick={prev}
               className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-white/20"

@@ -26,14 +26,16 @@ Started from the frontend of the owner's earlier Wheelo project (React and Djang
 
 - `src/pages/public`, `src/pages/admin`: the pages. `src/components`: layout and pieces.
 - `src/api/public.js`, `src/api/admin.js`: the same calls as before. `src/api/axios.js` gives both clients the demo adapter.
-- `src/api/mock/db.js`: the sample data and its storage (localStorage key `wheeloride-demo-v1`). Change the sample content here.
+- `src/api/mock/db.js`: the sample data and its storage (localStorage key `wheeloride-demo-v3`). Change the sample content here.
 - `src/api/mock/adapter.js`: answers each API call with the shapes the Django API sent (pages of `results`, errors as `{ field: [messages] }`). Admin sign-in is `admin` / `wheelo123`.
 - `src/api/mock/art.js`: the vehicle and banner pictures, drawn in code (SVG). There are no photos.
+- `src/three/`: the 3D showroom. `build.ts` (cars, bikes and scooters) is copied from the owner's Ustaad demo; `big.ts` adds a traveller van and a coach; `site.ts` lists the shapes and paints; `view.ts` is the turntable viewer. `src/components/public/showroom/` holds the React piece (`Showroom.jsx`, loaded lazily) and `use3D.js` (wide screen and WebGL only; phones keep the drawings). Each sample vehicle has a `model` and `color` in `db.js`. three.js is its own chunk (`vendor-three` in `vite.config.js`), loaded only when a vehicle page opens on a wide screen.
 
 ## Progress
 
 - **Start (2026-12-28):** frontend copied from the owner's Wheelo repo (React and Django). Demo data layer and adapter added so it runs without a server. Hash routing, relative base path, sample notices, copyright notices, license and README added.
 - **Fixed while moving it:** public reviews showed nothing (the page read `content`, `name` and `role` but the API sends `body`, `author_name` and `location`); admin Settings crashed on load (it expected a list, the API sends an object); the category filter used a name the API did not filter on; the admin edit form lost description, specs and category (the list sent a short shape); an unrelated map pin and a stock photo link were replaced; lint errors cleared.
+- **Upgrade (2026-12-29):** road-driving opening (once per session, skipped with reduced motion), bigger type, art-led category tiles, trip finder, facts strip, price-for-N-days box on each vehicle, richer drawings, and a real 3D showroom with paint colours on the vehicle page (wide screens). Phone hero keeps the drawing in a band above the text.
 
 ## Still to do
 

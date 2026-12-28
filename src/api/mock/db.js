@@ -18,7 +18,7 @@
 // admin dashboard really works (add a vehicle, change an inquiry's status) and "Reset demo data" starts again.
 import { vehicleArt, bannerArt, galleryArt } from './art'
 
-const KEY = 'wheeloride-demo-v1'
+const KEY = 'wheeloride-demo-v3'
 const day = 86400000
 const iso = (offsetDays, hour = 11) => {
   const d = new Date(Date.now() + offsetDays * day)
@@ -63,6 +63,13 @@ const VEHICLES = [
   ['Skoda Slavia', 3, 'sedan', '#e5e7eb', 'blue', 2800, 'available', false, 'A roomy, fun-to-drive sedan with a big boot for the whole family\'s luggage.', { Fuel: 'Petrol', Seats: '5', Transmission: 'Automatic', AC: 'Yes' }],
 ]
 
+// Which 3D shape each sample vehicle uses in the showroom (see src/three/site.ts).
+const SHAPES = {
+  'Toyota Innova Crysta': 'mpv', 'Toyota Fortuner': 'big', 'Honda City': 'sedan', 'Mercedes E-Class': 'sedan', 'BMW 5 Series': 'sedan',
+  'Maruti Dzire': 'sedan', 'Hyundai Creta': 'suv', 'Mahindra Thar': 'offroad', 'Royal Enfield Classic 350': 'cruiser', 'Honda Activa': 'scooter',
+  'Tempo Traveller 12 Seater': 'van', 'Tempo Traveller 17 Seater': 'van', 'AC Luxury Coach 35 Seater': 'bus', 'Skoda Slavia': 'sedan',
+}
+
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
 function seed() {
@@ -76,6 +83,8 @@ function seed() {
     price_per_day: price,
     availability,
     specs,
+    model: SHAPES[name] || null,
+    color,
     is_featured: featured,
     created_at: iso(-30 + i),
     images: [

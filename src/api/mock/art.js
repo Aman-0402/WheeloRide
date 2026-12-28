@@ -20,7 +20,7 @@
 const svgUrl = (svg) => `data:image/svg+xml;utf8,${encodeURIComponent(svg.replace(/\s+/g, ' ').trim())}`
 
 const wheel = (x, y, r = 34) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="#111"/><circle cx="${x}" cy="${y}" r="${r * 0.55}" fill="#9aa0a6"/><circle cx="${x}" cy="${y}" r="${r * 0.2}" fill="#2b2b2b"/>`
+  `<circle cx="${x}" cy="${y}" r="${r + 7}" fill="#0a0a0a"/><circle cx="${x}" cy="${y}" r="${r}" fill="#151515"/><circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="#b9bec5"/>${[0, 72, 144, 216, 288].map((a) => `<line x1="${x}" y1="${y}" x2="${(x + Math.cos((a * Math.PI) / 180) * r * 0.62).toFixed(1)}" y2="${(y + Math.sin((a * Math.PI) / 180) * r * 0.62).toFixed(1)}" stroke="#6b7078" stroke-width="${(r * 0.1).toFixed(1)}"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r * 0.2}" fill="#2b2b2b"/>`
 
 const BODIES = {
   sedan: (c) => `
@@ -67,25 +67,46 @@ const BODIES = {
     <rect x="180" y="214" width="176" height="36" rx="16" fill="#1a1a1a"/>`,
 }
 
+const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)))
+/** Lighten (amt > 0) or darken (amt < 0) a #rrggbb colour. */
+const shade = (hex, amt) => {
+  const n = parseInt(hex.replace('#', ''), 16)
+  const f = (v) => clamp(amt >= 0 ? v + (255 - v) * amt : v * (1 + amt))
+  return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, '0')).join('')
+}
+
+// [front x, front y, rear x, rear y] of the lamps for each drawing
+const LAMPS = { sedan: [724, 298, 112, 296], suv: [730, 292, 104, 292], luxury: [744, 304, 96, 308], van: [696, 296, 104, 292], bus: [722, 292, 78, 292] }
+
+function dress(kind, color, body) {
+  const lamps = LAMPS[kind]
+  const lights = lamps
+    ? `<ellipse cx="${lamps[0] + 70}" cy="${lamps[1] + 14}" rx="120" ry="26" fill="#fff2c4" opacity=".16"/><circle cx="${lamps[0]}" cy="${lamps[1]}" r="9" fill="#fff4c9"/><circle cx="${lamps[2]}" cy="${lamps[3]}" r="7" fill="#ff3b30"/>`
+    : kind === 'bike' ? '<circle cx="566" cy="184" r="10" fill="#fff4c9"/><ellipse cx="640" cy="200" rx="90" ry="20" fill="#fff2c4" opacity=".16"/>'
+    : kind === 'scooter' ? '<circle cx="600" cy="170" r="10" fill="#fff4c9"/><ellipse cx="670" cy="186" rx="90" ry="20" fill="#fff2c4" opacity=".16"/>' : ''
+  const shaded = body.replace(new RegExp(color.replace('#', '#'), 'g'), 'url(#bd)').replace(/fill="#bfe3f5" opacity="\.9"/g, 'fill="url(#gl)"').replace(/fill="#9fd0ea" opacity="\.9"/g, 'fill="url(#gl)"')
+  return shaded + lights
+}
+
+const defsFor = (color) => `<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(color, 0.28)}"/><stop offset=".55" stop-color="${color}"/><stop offset="1" stop-color="${shade(color, -0.35)}"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f1ff"/><stop offset=".45" stop-color="#7fb7d6"/><stop offset=".5" stop-color="#e9f7ff"/><stop offset="1" stop-color="#5d94b4"/></linearGradient>`
+
 /** One vehicle drawing. kind: sedan | suv | luxury | van | bus | bike | scooter. */
-export function vehicleArt(kind = 'sedan', color = '#FF6B00', bg = ['#242424', '#0f0f0f']) {
-  const body = (BODIES[kind] || BODIES.sedan)(color)
+export function vehicleArt(kind = 'sedan', color = '#FF6B00', bg = ['#242424', '#0f0f0f'], stage = true) {
+  const body = dress(kind, color, (BODIES[kind] || BODIES.sedan)(color))
   return svgUrl(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
-      <defs><radialGradient id="g" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></radialGradient></defs>
-      <rect width="800" height="500" fill="url(#g)"/>
-      <ellipse cx="400" cy="392" rx="330" ry="26" fill="#000" opacity=".45"/>
-      <rect x="0" y="380" width="800" height="120" fill="#000" opacity=".18"/>
+      <defs>${defsFor(color)}<radialGradient id="g" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></radialGradient></defs>
+      ${stage ? `<rect width="800" height="500" fill="url(#g)"/><ellipse cx="400" cy="392" rx="330" ry="26" fill="#000" opacity=".45"/><rect x="0" y="380" width="800" height="120" fill="#000" opacity=".18"/>` : ''}
       <g>${body}</g>
     </svg>`)
 }
 
 /** A wide banner for the hero slider: a road at dusk with a drawn vehicle. */
 export function bannerArt(kind, color, sky = ['#2a1305', '#0d0d0d']) {
-  const body = (BODIES[kind] || BODIES.sedan)(color)
+  const body = dress(kind, color, (BODIES[kind] || BODIES.sedan)(color))
   return svgUrl(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-      <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
+      <defs>${defsFor(color)}<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
       <rect width="1920" height="1080" fill="url(#s)"/>
       <circle cx="1480" cy="360" r="170" fill="#ff6b00" opacity=".22"/><circle cx="1480" cy="360" r="90" fill="#ff8a33" opacity=".35"/>
       <path d="M0 700 L420 560 L760 660 L1180 520 L1560 640 L1920 560 L1920 1080 L0 1080 Z" fill="#000" opacity=".45"/>

@@ -17,7 +17,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
-import { getCategories } from '@/api/public'
+import { getCategories, getVehicles } from '@/api/public'
 import SectionHeading from '@/components/public/ui/SectionHeading'
 
 export default function CategoriesSection() {
@@ -25,6 +25,8 @@ export default function CategoriesSection() {
     queryKey: ['categories'],
     queryFn: () => getCategories().then((r) => r.data.results ?? r.data),
   })
+
+  const { data: vehicles } = useQuery({ queryKey: ['vehicles', 'all'], queryFn: () => getVehicles().then((r) => r.data.results ?? r.data) })
 
   if (!isLoading && !categories?.length) return null
 
@@ -39,34 +41,39 @@ export default function CategoriesSection() {
           />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
           {isLoading
             ? Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="rounded-2xl p-6 animate-pulse" style={{ background: '#1A1A1A' }}>
-                  <div className="w-10 h-10 rounded-lg mb-3" style={{ background: '#2A2A2A' }} />
-                  <div className="h-3 rounded w-3/4" style={{ background: '#2A2A2A' }} />
-                </div>
+                <div key={i} className="rounded-2xl aspect-[4/3] animate-pulse" style={{ background: '#1A1A1A' }} />
               ))
-            : categories?.map((cat, i) => (
-                <motion.div
-                  key={cat.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.07 }}
-                >
-                  <Link
-                    to={`/vehicles?category=${cat.slug}`}
-                    className="group flex flex-col items-center text-center p-5 rounded-2xl transition-all duration-300 hover:border-[#FF6B00]/50"
-                    style={{ background: '#1A1A1A', border: '1px solid #2A2A2A' }}
+            : categories?.map((cat, i) => {
+                const first = vehicles?.find((v) => v.category_slug === cat.slug)
+                const count = vehicles?.filter((v) => v.category_slug === cat.slug).length ?? 0
+                const img = first?.images?.[0]?.image_url
+                return (
+                  <motion.div
+                    key={cat.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.07 }}
+                    className="lg:col-span-2"
                   >
-                    <span className="text-3xl mb-3">{cat.icon || '🚗'}</span>
-                    <span className="text-sm font-medium text-white group-hover:text-[#FF6B00] transition-colors">
-                      {cat.name}
-                    </span>
-                  </Link>
-                </motion.div>
-              ))}
+                    <Link
+                      to={`/vehicles?category=${cat.slug}`}
+                      className="group relative block rounded-2xl overflow-hidden aspect-[4/3] lg:aspect-[16/10] transition-all duration-300 hover:-translate-y-1"
+                      style={{ background: '#1A1A1A', border: '1px solid #2A2A2A' }}
+                    >
+                      {img && <img src={img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+                      <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(15,15,15,.92) 0%, rgba(15,15,15,.1) 60%)' }} />
+                      <div className="absolute left-4 right-4 bottom-4">
+                        <p className="text-lg sm:text-xl font-bold text-white group-hover:text-[#FF6B00] transition-colors" style={{ fontFamily: 'Sora, sans-serif' }}>{cat.name}</p>
+                        <p className="text-sm" style={{ color: '#B0B0B0' }}>{count} vehicle{count === 1 ? '' : 's'}</p>
+                      </div>
+                    </Link>
+                  </motion.div>
+                )
+              })}
         </div>
       </div>
     </section>

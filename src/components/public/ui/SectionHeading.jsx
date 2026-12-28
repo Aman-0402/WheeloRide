@@ -34,13 +34,13 @@ export default function SectionHeading({ tag, title, subtitle, center = true }) 
         </span>
       )}
       <h2
-        className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4"
+        className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight"
         style={{ fontFamily: 'Sora, sans-serif' }}
       >
         {title}
       </h2>
       {subtitle && (
-        <p className="text-sm sm:text-base max-w-xl leading-relaxed" style={{ color: '#B0B0B0', margin: center ? '0 auto' : undefined }}>
+        <p className="text-base sm:text-lg max-w-2xl leading-relaxed" style={{ color: '#B0B0B0', margin: center ? '0 auto' : undefined }}>
           {subtitle}
         </p>
       )}

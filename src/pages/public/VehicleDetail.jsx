@@ -14,7 +14,10 @@
  * libraries and fonts used here keep their own licenses.
  */
 
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import use3D from '@/components/public/showroom/use3D'
+const Showroom = lazy(() => import('@/components/public/showroom/Showroom'))
+import CostBox from '@/components/public/vehicles/CostBox'
 import { useParams, Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { Helmet } from 'react-helmet-async'
@@ -25,6 +28,38 @@ import InquiryForm from '@/components/public/vehicles/InquiryForm'
 import VehicleCard from '@/components/public/ui/VehicleCard'
 import SectionHeading from '@/components/public/ui/SectionHeading'
 import { AVAILABILITY } from '@/constants'
+
+/** Wide screens get a real 3D model to turn and paint; everyone can switch to the photos. */
+function Gallery3D({ vehicle }) {
+  const can3D = use3D() && !!vehicle.model
+  const [view, setView] = useState('3d')
+  if (!can3D) return <ImageGallery images={vehicle.images} name={vehicle.name} />
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="inline-flex self-start rounded-full p-1 bg-white/5 border border-white/10" role="tablist" aria-label="Vehicle view">
+        {[['3d', '3D model'], ['photos', 'Pictures']].map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={view === id}
+            onClick={() => setView(id)}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${view === id ? 'bg-[#FF6B00] text-white' : 'text-[#B0B0B0] hover:text-white'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {view === '3d' ? (
+        <Suspense fallback={<div className="aspect-[4/3] rounded-2xl bg-white/5 animate-pulse" />}>
+          <Showroom key={vehicle.slug} model={vehicle.model} color={vehicle.color} name={vehicle.name} />
+        </Suspense>
+      ) : (
+        <ImageGallery images={vehicle.images} name={vehicle.name} />
+      )}
+    </div>
+  )
+}
 
 function ImageGallery({ images, name }) {
   const [active, setActive] = useState(0)
@@ -187,7 +222,7 @@ export default function VehicleDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {/* Left — gallery */}
           <div>
-            <ImageGallery images={vehicle.images} name={vehicle.name} />
+            <Gallery3D vehicle={vehicle} />
           </div>
 
           {/* Right — info */}
@@ -233,6 +268,8 @@ export default function VehicleDetail() {
               </span>
               <span className="text-sm pb-1" style={{ color: '#B0B0B0' }}>/day</span>
             </div>
+
+            <CostBox pricePerDay={vehicle.price_per_day} />
 
             {/* Description */}
             {vehicle.description && (

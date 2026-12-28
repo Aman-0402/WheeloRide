@@ -67,7 +67,7 @@ function withCategory(v, db) {
 }
 const listShape = (v, db) => {
   const full = withCategory(v, db)
-  return { id: full.id, name: full.name, slug: full.slug, category_name: full.category_name, category_slug: full.category_slug, price_per_day: full.price_per_day, availability: full.availability, is_featured: full.is_featured, images: full.images }
+  return { id: full.id, name: full.name, slug: full.slug, category_name: full.category_name, category_slug: full.category_slug, price_per_day: full.price_per_day, availability: full.availability, is_featured: full.is_featured, specs: full.specs, model: full.model, color: full.color, images: full.images }
 }
 
 function searchRows(rows, q, fields) {
