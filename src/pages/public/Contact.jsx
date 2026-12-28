@@ -57,7 +57,7 @@ export default function Contact() {
       </Helmet>
 
       <div className="py-12 md:py-16 px-4 sm:px-6 lg:px-8" style={{ background: '#111111', borderBottom: '1px solid #2A2A2A' }}>
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-[1450px] mx-auto">
           <SectionHeading
             tag="Get in Touch"
             title="Contact Wheelo"
@@ -66,7 +66,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Left — contact info + map */}
           <motion.div

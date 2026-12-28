@@ -81,7 +81,7 @@ export default function Faq() {
       </Helmet>
 
       <div className="py-12 md:py-16 px-4 sm:px-6 lg:px-8" style={{ background: '#111111', borderBottom: '1px solid #2A2A2A' }}>
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-[1450px] mx-auto">
           <SectionHeading
             tag="FAQ"
             title="Frequently Asked Questions"
@@ -90,7 +90,7 @@ export default function Faq() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           {/* FAQ list */}
           <div className="lg:col-span-2">

@@ -149,7 +149,7 @@ function SpecItem({ label, value }) {
 
 function DetailSkeleton() {
   return (
-    <div className="animate-pulse max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="animate-pulse max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="h-4 rounded w-32 mb-8" style={{ background: '#2A2A2A' }} />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="aspect-[16/9] rounded-2xl" style={{ background: '#1A1A1A' }} />
@@ -208,7 +208,7 @@ export default function VehicleDetail() {
         <meta name="description" content={`Rent ${vehicle.name} in Vadodara. ₹${vehicle.price_per_day}/day. ${vehicle.description?.slice(0, 120)}`} />
       </Helmet>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+      <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
         {/* Back */}
         <Link
           to="/vehicles"

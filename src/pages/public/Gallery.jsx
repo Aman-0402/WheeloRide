@@ -98,7 +98,7 @@ export default function Gallery() {
       </Helmet>
 
       <div className="py-12 md:py-16 px-4 sm:px-6 lg:px-8" style={{ background: '#111111', borderBottom: '1px solid #2A2A2A' }}>
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-[1450px] mx-auto">
           <SectionHeading
             tag="Gallery"
             title="Our Fleet in Action"
@@ -107,7 +107,7 @@ export default function Gallery() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {isLoading ? (
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
             {Array.from({ length: 9 }).map((_, i) => (

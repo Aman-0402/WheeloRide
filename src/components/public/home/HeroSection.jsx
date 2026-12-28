@@ -83,7 +83,7 @@ export default function HeroSection() {
       </AnimatePresence>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col justify-center h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 flex flex-col justify-center h-full max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={current}

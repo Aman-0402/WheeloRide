@@ -28,7 +28,7 @@ const DEFAULT_ITEMS = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-[1450px] mx-auto">
       <div className="mb-14">
         <SectionHeading
           tag="Why Wheelo"
