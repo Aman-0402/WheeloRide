@@ -14,7 +14,10 @@
  * libraries and fonts used here keep their own licenses.
  */
 
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import use3D from '@/components/public/showroom/use3D'
+
+const HeroStage = lazy(() => import('@/components/public/home/HeroStage'))
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
@@ -52,6 +55,7 @@ export default function HeroSection() {
   const next = () => setCurrent((c) => (c + 1) % slides.length)
 
   const slide = slides[current]
+  const stage3D = use3D()
 
   return (
     <section className="relative h-[100svh] min-h-[780px] overflow-hidden">
@@ -60,7 +64,7 @@ export default function HeroSection() {
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
-          className="absolute inset-0 md:bottom-24 [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+          className={`absolute inset-0 md:bottom-24 [mask-image:linear-gradient(to_bottom,black_80%,transparent)] ${stage3D ? 'hidden' : ''}`}
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
@@ -81,6 +85,12 @@ export default function HeroSection() {
           }} />
         </motion.div>
       </AnimatePresence>
+
+      {stage3D && (
+        <Suspense fallback={null}>
+          <HeroStage link={slide.cta_link} />
+        </Suspense>
+      )}
 
       {/* Content */}
       <div className="relative z-10 flex flex-col justify-center h-full pt-24 pb-28 sm:pb-32 max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8">
