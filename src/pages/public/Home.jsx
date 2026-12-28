@@ -19,6 +19,7 @@ import RoadIntro from '@/components/public/layout/RoadIntro'
 import HeroSection from '@/components/public/home/HeroSection'
 import TripFinder from '@/components/public/home/TripFinder'
 import FactsStrip from '@/components/public/home/FactsStrip'
+import HomeShowroom from '@/components/public/home/HomeShowroom'
 import FeaturedVehicles from '@/components/public/home/FeaturedVehicles'
 import CategoriesSection from '@/components/public/home/CategoriesSection'
 import WhyChooseUs from '@/components/public/home/WhyChooseUs'
@@ -41,6 +42,7 @@ export default function Home() {
       <HeroSection />
       <TripFinder />
       <FactsStrip />
+      <HomeShowroom />
       <FeaturedVehicles />
       <CategoriesSection />
       <WhyChooseUs />

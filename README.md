@@ -12,7 +12,7 @@ A sample website for a vehicle rental company (cars, SUVs, bikes, vans and buses
 
 | Page | Where | What it holds |
 |---|---|---|
-| Home | `#/` | Road-driving opening, hero slider, a trip finder (people, days, trip type), counted facts, categories, featured vehicles, why choose us, how renting works, reviews, questions, call to action |
+| Home | `#/` | Road-driving opening, a 3D showroom of the whole fleet (wide screens), hero slider, a trip finder (people, days, trip type), counted facts, categories, featured vehicles, why choose us, how renting works, reviews, questions, call to action |
 | Vehicles | `#/vehicles` | Search, category and availability filters |
 | Vehicle | `#/vehicles/<name>` | A real 3D model on a turntable (drag to turn, nine paint colours; wide screens), photo gallery, specs, a price-for-N-days estimate, an inquiry form that also opens WhatsApp |
 | About, Gallery, FAQ, Contact | `#/about` and so on | Story, photo grid, questions, map and inquiry form |
