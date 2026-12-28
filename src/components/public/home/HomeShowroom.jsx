@@ -27,6 +27,8 @@ import SectionHeading from '@/components/public/ui/SectionHeading'
 const SWATCHES = [
   ['white', 'Pearl white', '#eef1f5'], ['silver', 'Silver', '#b4bbc5'], ['grey', 'Graphite grey', '#4a5058'], ['black', 'Midnight black', '#17191d'],
   ['red', 'Racing red', '#c8321f'], ['orange', 'Sunset orange', '#e0691d'], ['blue', 'Ocean blue', '#1f5fae'], ['green', 'Forest green', '#2d7a50'], ['teal', 'Lagoon teal', '#18b2a6'],
+  ['gold', 'Sunburst gold (metallic)', '#d4a63a', true], ['champagne', 'Champagne (metallic)', '#d9c6a0', true], ['copper', 'Copper (metallic)', '#c0683a', true],
+  ['gunmetal', 'Gunmetal (metallic)', '#3b4350', true], ['bluesteel', 'Blue steel (metallic)', '#2c5fa8', true],
 ]
 
 /** One 3D stage for the whole fleet: pick a vehicle from the list and the model on the turntable changes. Wide screens only. */
@@ -67,9 +69,9 @@ function Stage() {
   }, [pick?.slug]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!fleet.length) return null
-  const choose = (id, hex) => {
+  const choose = (id, hex, metal = false) => {
     setPaint(id)
-    view.current?.paint(hex)
+    view.current?.paint(hex, metal)
   }
 
   return (
@@ -79,7 +81,7 @@ function Stage() {
         {!ready && <div className="absolute inset-0 grid place-items-center text-sm text-[#B0B0B0]"><span className="animate-pulse">Building the 3D model…</span></div>}
         <div className="absolute left-3 top-3 text-xs px-2.5 py-1 rounded-full bg-black/55 text-white/85">Drag to turn</div>
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 p-3 bg-gradient-to-t from-black/70 to-transparent" role="radiogroup" aria-label="Paint colour">
-          {SWATCHES.map(([id, label, hex]) => (
+          {SWATCHES.map(([id, label, hex, metal]) => (
             <button
               key={id}
               type="button"
@@ -87,9 +89,9 @@ function Stage() {
               aria-checked={paint === id}
               aria-label={label}
               title={label}
-              onClick={() => choose(id, hex)}
+              onClick={() => choose(id, hex, metal)}
               className={`w-6 h-6 rounded-full border-2 transition-transform ${paint === id ? 'border-[#FF6B00] scale-125' : 'border-white/40 hover:scale-110'}`}
-              style={{ background: hex }}
+              style={{ background: metal ? `linear-gradient(135deg, #fff8 0%, ${hex} 35%, #000a 100%)` : hex }}
             />
           ))}
         </div>

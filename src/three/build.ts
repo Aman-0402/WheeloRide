@@ -36,7 +36,7 @@ export type Vehicle = {
   /** 0 solid body, 1 see-through. */
   xray: (k: number) => void;
   /** Paints the body. */
-  setPaint: (hex: string) => void;
+  setPaint: (hex: string, metal?: boolean) => void;
   /** A black roof on a car (two-tone). */
   setRoof: (dark: boolean) => void;
   hasRoof: boolean;
@@ -156,15 +156,26 @@ export function finish(kind: BodyId, k: ReturnType<typeof kit>, o: { radius: num
   const { group, partMats, seeThrough, wheels, paints } = k;
   let hex = "#ffffff";
   let roofDark = false;
+  let metal = false;
   const sync = () => {
-    for (const p of paints) p.m.color.set(p.role === "roof" && roofDark ? "#15171b" : hex);
+    for (const p of paints) {
+      p.m.color.set(p.role === "roof" && roofDark ? "#15171b" : hex);
+      // Metallic paint: more metal, a tighter clear coat and a stronger reflection, so the sun runs along the panels.
+      const mm = p.m as THREE.MeshPhysicalMaterial;
+      mm.metalness = metal ? 0.95 : 0.45;
+      mm.roughness = metal ? 0.22 : 0.3;
+      mm.clearcoatRoughness = metal ? 0.05 : 0.12;
+      mm.envMapIntensity = metal ? 3.2 : 1;
+      mm.iridescence = metal ? 0.15 : 0;
+    }
   };
   const base = (m: Std) => m.userData.base as { color: THREE.Color; intensity: number };
   return {
     kind,
     group,
-    setPaint(c) {
+    setPaint(c, m = false) {
       hex = c;
+      metal = m;
       sync();
     },
     setRoof(d) {

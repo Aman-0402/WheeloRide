@@ -136,6 +136,7 @@ export function buildAny(body: BodyId, paintId?: PaintId): Vehicle {
   const info = BODIES.find((b) => b.id === body)!
   if (body !== 'van' && body !== 'bus') return buildVehicle(body, paintId)
   const v = buildBig(body)
-  v.setPaint(PAINTS.find((p) => p.id === (paintId ?? info.paint))!.hex)
+  const pt = PAINTS.find((p) => p.id === (paintId ?? info.paint))!
+  v.setPaint(pt.hex, pt.metal)
   return v
 }

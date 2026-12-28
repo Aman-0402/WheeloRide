@@ -24,7 +24,7 @@ import type { Vehicle } from './build'
 
 export type Showroom = {
   show: (body: BodyId, paint?: PaintId) => void
-  paint: (hex: string) => void
+  paint: (hex: string, metal?: boolean) => void
   /** Turn by hand: positive turns right. */
   nudge: (by: number) => void
   setSpin: (on: boolean) => void
@@ -35,7 +35,7 @@ const clamp = THREE.MathUtils.clamp
 const AZIMUTH = 0.62
 const ELEVATION = 0.17
 
-export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: string; onReady?: () => void; onLost?: () => void; spin?: boolean } = {}): Showroom {
+export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: string; metal?: boolean; onReady?: () => void; onLost?: () => void; spin?: boolean } = {}): Showroom {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
@@ -65,6 +65,9 @@ export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: st
   sun.shadow.bias = -0.0004
   sun.shadow.normalBias = 0.02
   scene.add(sun)
+  const glint = new THREE.PointLight('#fff4d6', 140, 16, 1.5)
+  glint.position.set(3, 3.2, 3)
+  scene.add(glint)
   const rim = new THREE.DirectionalLight('#ff9a4d', 1.0)
   rim.position.set(5, 3, -4)
   scene.add(rim)
@@ -81,6 +84,7 @@ export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: st
   let ring: THREE.Mesh | null = null
   let vehicle: Vehicle | null = null
   let hex = opts.hex ?? ''
+  let metal = !!opts.metal
   let turn = 0
   let spin = 0
   let auto = opts.spin !== false && !still
@@ -93,6 +97,11 @@ export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: st
   let stale = true
   let distance = 12
   let targetY = 0.8
+
+  if (metal) {
+    scene.environmentIntensity = 1.3
+    sun.intensity = 3.4
+  }
 
   const clear = () => {
     if (vehicle) {
@@ -119,7 +128,7 @@ export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: st
   function show(body: BodyId, paintId?: PaintId) {
     clear()
     vehicle = buildAny(body, paintId)
-    if (hex) vehicle.setPaint(hex)
+    if (hex) vehicle.setPaint(hex, metal)
     turntable.add(vehicle.group)
     const rr = vehicle.radius * 0.82
     ring = new THREE.Mesh(
@@ -154,6 +163,9 @@ export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: st
     }
     if (moving || stale) stale = true
     turntable.rotation.y = turn
+    // The sun glint drifts slowly, so metallic paint keeps catching light even when the model is still.
+    glint.position.set(Math.cos(time / 2600) * 4, 3.2, Math.sin(time / 2600) * 4)
+    if (metal && !still) moving = true
     if (stale) renderer.shadowMap.needsUpdate = true
     stale = false
     camera.position.set(
@@ -226,9 +238,12 @@ export function startShowroom(host: HTMLElement, first: BodyId, opts: { hex?: st
       show(body, paintId)
       wake()
     },
-    paint(h) {
+    paint(h, m = false) {
       hex = h
-      vehicle?.setPaint(h)
+      metal = m
+      scene.environmentIntensity = m ? 1.3 : 0.6
+      sun.intensity = m ? 3.4 : 2.4
+      vehicle?.setPaint(h, m)
       wake()
     },
     nudge(by) {

@@ -21,6 +21,8 @@ import { HiChevronLeft, HiChevronRight, HiPause, HiPlay } from 'react-icons/hi'
 const SWATCHES = [
   ['white', 'Pearl white', '#eef1f5'], ['silver', 'Silver', '#b4bbc5'], ['grey', 'Graphite grey', '#4a5058'], ['black', 'Midnight black', '#17191d'],
   ['red', 'Racing red', '#c8321f'], ['orange', 'Sunset orange', '#e0691d'], ['blue', 'Ocean blue', '#1f5fae'], ['green', 'Forest green', '#2d7a50'], ['teal', 'Lagoon teal', '#18b2a6'],
+  ['gold', 'Sunburst gold (metallic)', '#d4a63a', true], ['champagne', 'Champagne (metallic)', '#d9c6a0', true], ['copper', 'Copper (metallic)', '#c0683a', true],
+  ['gunmetal', 'Gunmetal (metallic)', '#3b4350', true], ['bluesteel', 'Blue steel (metallic)', '#2c5fa8', true],
 ]
 
 const near = (hex) => {
@@ -50,8 +52,8 @@ export default function Showroom({ model, color, name }) {
     let view
     import('@/three/view').then(({ startShowroom }) => {
       if (dead || !host.current) return
-      const hex = SWATCHES.find((s) => s[0] === paint)[2]
-      view = startShowroom(host.current, model, { hex, onReady: () => !dead && setReady(true), onLost: () => !dead && setLost(true) })
+      const sw = SWATCHES.find((s) => s[0] === paint)
+      view = startShowroom(host.current, model, { hex: sw[2], metal: !!sw[3], onReady: () => !dead && setReady(true), onLost: () => !dead && setLost(true) })
       room.current = view
     })
     return () => {
@@ -64,9 +66,9 @@ export default function Showroom({ model, color, name }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model])
 
-  const choose = (id, hex) => {
+  const choose = (id, hex, metal = false) => {
     setPaint(id)
-    room.current?.paint(hex)
+    room.current?.paint(hex, metal)
   }
   const toggle = () => {
     setSpin((s) => !s)
@@ -89,7 +91,7 @@ export default function Showroom({ model, color, name }) {
         <button type="button" onClick={() => room.current?.nudge(0.12)} aria-label="Turn right" className="w-9 h-9 grid place-items-center rounded-full bg-black/55 text-white hover:bg-[#FF6B00] transition-colors"><HiChevronRight size={18} /></button>
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 p-3 bg-gradient-to-t from-black/70 to-transparent" role="radiogroup" aria-label="Paint colour">
-        {SWATCHES.map(([id, label, hex]) => (
+        {SWATCHES.map(([id, label, hex, metal]) => (
           <button
             key={id}
             type="button"
@@ -97,9 +99,9 @@ export default function Showroom({ model, color, name }) {
             aria-checked={paint === id}
             aria-label={label}
             title={label}
-            onClick={() => choose(id, hex)}
+            onClick={() => choose(id, hex, metal)}
             className={`w-6 h-6 rounded-full border-2 transition-transform ${paint === id ? 'border-[#FF6B00] scale-125' : 'border-white/40 hover:scale-110'}`}
-            style={{ background: hex }}
+            style={{ background: metal ? `linear-gradient(135deg, #fff8 0%, ${hex} 35%, #000a 100%)` : hex }}
           />
         ))}
       </div>

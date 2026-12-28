@@ -25,7 +25,7 @@ export type BodyId =
   | 'mini' | 'hatch' | 'microsuv'
   | 'sedan' | 'compact' | 'suv' | 'big' | 'offroad' | 'mpv'
   | 'van' | 'bus'
-export type PaintId = 'white' | 'silver' | 'grey' | 'black' | 'red' | 'blue' | 'orange' | 'green' | 'teal'
+export type PaintId = 'gold' | 'champagne' | 'gunmetal' | 'copper' | 'bluesteel' | 'white' | 'silver' | 'grey' | 'black' | 'red' | 'blue' | 'orange' | 'green' | 'teal'
 
 export const BODIES: { id: BodyId; cls: VehicleId; name: string; paint: PaintId }[] = [
   { id: 'bike', cls: 'bike', name: 'Street bike', paint: 'red' },
@@ -47,7 +47,7 @@ export const BODIES: { id: BodyId; cls: VehicleId; name: string; paint: PaintId 
   { id: 'bus', cls: 'bus', name: 'Coach', paint: 'blue' },
 ]
 
-export const PAINTS: { id: PaintId; name: string; hex: string }[] = [
+export const PAINTS: { id: PaintId; name: string; hex: string; metal?: boolean }[] = [
   { id: 'white', name: 'Pearl white', hex: '#eef1f5' },
   { id: 'silver', name: 'Silver', hex: '#b4bbc5' },
   { id: 'grey', name: 'Graphite grey', hex: '#4a5058' },
@@ -57,4 +57,9 @@ export const PAINTS: { id: PaintId; name: string; hex: string }[] = [
   { id: 'blue', name: 'Ocean blue', hex: '#1f5fae' },
   { id: 'green', name: 'Forest green', hex: '#2d7a50' },
   { id: 'teal', name: 'Lagoon teal', hex: '#18b2a6' },
+  { id: 'gold', name: 'Sunburst gold (metallic)', hex: '#d4a63a', metal: true },
+  { id: 'champagne', name: 'Champagne (metallic)', hex: '#d9c6a0', metal: true },
+  { id: 'copper', name: 'Copper (metallic)', hex: '#c0683a', metal: true },
+  { id: 'gunmetal', name: 'Gunmetal (metallic)', hex: '#3b4350', metal: true },
+  { id: 'bluesteel', name: 'Blue steel (metallic)', hex: '#2c5fa8', metal: true },
 ]
