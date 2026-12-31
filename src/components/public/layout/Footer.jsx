@@ -187,6 +187,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} Wheelo. All rights reserved.</p>
           <p>Sample website by <a href="https://aman-0402.github.io/freelancer/" className="hover:text-white">Aman Raj</a>. The company, vehicles, prices and reviews are made up.</p>
         </div>
+        <p className="mt-4 max-w-2xl pb-16 text-xs sm:pb-0" style={{ color: '#B0B0B0' }}>On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours.</p>
       </div>
     </footer>
   )

@@ -12,6 +12,7 @@ Read this first, then open only the files your task touches.
 6. **Every source file keeps its copyright notice** (the `/*! … */` block at the top; an HTML comment in `index.html`). Put the same block on every new file. Never remove it.
 7. Format and lint: `npm run lint` must show no errors.
 8. **Frontend only.** No server. The Django API of the original project is replaced by the demo data layer in `src/api/mock/`. If an idea needs a real server, build the frontend part and list the rest under "Still to do".
+- The footer ends with the domain line: "On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours." (same meaning as `DOMAIN_NOTE` in the freelancer repo's `src/content/packages.ts`; owner's words, 2026-12-31). Keep it in the footer of every page and in any new demo built from this one.
 
 ## Goal
 
